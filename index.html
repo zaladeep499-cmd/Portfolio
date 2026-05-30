@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chandradipsinh Zala | HR · MIS · Accounts Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:   #0d1b2a;
+      --deep:   #1b2d42;
+      --teal:   #0b8fa8;
+      --gold:   #c8973a;
+      --cream:  #f5f0e8;
+      --white:  #ffffff;
+      --muted:  #8a9bb0;
+      --card:   #162330;
+      --border: rgba(200,151,58,0.25);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,27,42,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .03em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 80px 5vw 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(11,143,168,.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(200,151,58,.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: .04;
+      background-image:
+        linear-gradient(var(--teal) 1px, transparent 1px),
+        linear-gradient(90deg, var(--teal) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(200,151,58,.15);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .15em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 2rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--white);
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-name span { color: var(--teal); }
+    .hero-title {
+      font-size: 1.1rem; color: var(--gold);
+      font-weight: 500; margin: 1rem 0 1.4rem;
+      letter-spacing: .04em;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-desc {
+      color: var(--muted); font-size: .97rem; line-height: 1.75;
+      max-width: 520px;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-top: 2.2rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .btn-primary {
+      background: var(--teal); color: var(--white);
+      border: none; border-radius: 6px;
+      padding: .75rem 1.8rem; font-size: .9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: #0a7f96; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--cream); border-radius: 6px;
+      padding: .75rem 1.8rem; font-size: .9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      animation: fadeUp .7s .5s ease both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--white);
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-label { color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5vw; }
+    .sec-label {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: .8rem;
+    }
+    .sec-label::after { content:''; flex:1; height:1px; background: var(--border); }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-skills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .skill-badge {
+      background: rgba(11,143,168,.12);
+      border: 1px solid rgba(11,143,168,.3);
+      color: var(--teal);
+      font-size: .78rem; font-weight: 600;
+      padding: .35rem .85rem; border-radius: 4px;
+      letter-spacing: .04em;
+    }
+    .about-contact { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.3rem;
+      transition: border-color .25s;
+    }
+    .contact-item:hover { border-color: var(--gold); }
+    .contact-icon { font-size: 1.4rem; }
+    .contact-label { font-size: .72rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+    .contact-val { font-size: .95rem; color: var(--white); font-weight: 500; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--deep); }
+    .exp-timeline { position: relative; padding-left: 2rem; }
+    .exp-timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--teal), var(--gold), transparent);
+    }
+    .exp-item {
+      position: relative; margin-bottom: 2.8rem;
+      padding-left: 2rem;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute; left: -2.55rem; top: .3rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--teal); border: 2px solid var(--navy);
+      box-shadow: 0 0 0 4px rgba(11,143,168,.2);
+    }
+    .exp-period {
+      font-size: .75rem; color: var(--gold); font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem;
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white);
+    }
+    .exp-company {
+      font-size: .88rem; color: var(--teal); font-weight: 500; margin-bottom: .8rem;
+    }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      color: var(--muted); font-size: .88rem; line-height: 1.7;
+      padding-left: 1.2rem; position: relative; margin-bottom: .3rem;
+    }
+    .exp-bullets li::before {
+      content: '›'; position: absolute; left: 0;
+      color: var(--teal); font-weight: 700;
+    }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .exp-tag {
+      background: rgba(200,151,58,.1); border: 1px solid rgba(200,151,58,.2);
+      color: var(--gold); font-size: .7rem; font-weight: 600;
+      padding: .2rem .65rem; border-radius: 3px; letter-spacing: .04em;
+    }
+
+    /* ── SKILLS ── */
+    #skills .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem;
+      transition: border-color .3s, transform .3s;
+    }
+    .skill-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .skill-card-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .skill-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .skill-card-items { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .skill-pill {
+      background: rgba(11,143,168,.1); border: 1px solid rgba(11,143,168,.2);
+      color: var(--muted); font-size: .75rem; padding: .25rem .6rem; border-radius: 3px;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--deep); }
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem;
+      transition: border-color .3s, transform .3s;
+    }
+    .edu-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: .35rem;
+    }
+    .edu-institution { color: var(--teal); font-size: .88rem; font-weight: 500; margin-bottom: .3rem; }
+    .edu-info { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .edu-result {
+      display: inline-block;
+      background: rgba(200,151,58,.15); border: 1px solid rgba(200,151,58,.3);
+      color: var(--gold); font-size: .75rem; font-weight: 700;
+      padding: .2rem .65rem; border-radius: 3px;
+      margin-top: .7rem;
+    }
+
+    /* ── PROJECT ── */
+    #project .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.5rem;
+      max-width: 900px;
+      transition: border-color .3s;
+    }
+    #project .project-card:hover { border-color: var(--teal); }
+    .project-badge {
+      display: inline-block;
+      background: rgba(11,143,168,.15); border: 1px solid rgba(11,143,168,.3);
+      color: var(--teal); font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .3rem .8rem; border-radius: 3px; margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: .4rem;
+    }
+    .project-sub { color: var(--gold); font-size: .85rem; margin-bottom: 1.2rem; }
+    .project-points { list-style: none; }
+    .project-points li {
+      color: var(--muted); font-size: .88rem; line-height: 1.75;
+      padding-left: 1.4rem; position: relative; margin-bottom: .5rem;
+    }
+    .project-points li::before {
+      content: '▸'; position: absolute; left: 0; color: var(--teal);
+    }
+
+    /* ── LANGUAGES & HOBBIES ── */
+    #more .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .more-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+    }
+    .more-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--white); margin-bottom: 1rem;
+    }
+    .lang-list, .hobby-list { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .lang-badge {
+      background: rgba(200,151,58,.12); border: 1px solid rgba(200,151,58,.25);
+      color: var(--gold); font-size: .82rem; font-weight: 600;
+      padding: .35rem .9rem; border-radius: 4px;
+    }
+    .hobby-badge {
+      background: rgba(11,143,168,.1); border: 1px solid rgba(11,143,168,.25);
+      color: var(--teal); font-size: .82rem; font-weight: 500;
+      padding: .35rem .9rem; border-radius: 4px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--deep);
+      text-align: center;
+    }
+    #contact .sec-title { margin-bottom: 1rem; }
+    #contact p { color: var(--muted); max-width: 450px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .contact-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem 5vw;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .8rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 4vw; }
+      .nav-links { display: none; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+      #more .more-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">C. Zala</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-tag">📍 Ahmedabad, Gujarat</span>
+    <h1 class="hero-name">
+      Chandradipsinh<br><span>Zala</span>
+    </h1>
+    <p class="hero-title">HR · MIS · Accounts Executive — 10+ Years of Experience</p>
+    <p class="hero-desc">
+      A results-oriented multi-role professional with expertise spanning Human Resources,
+      MIS Reporting, and Accounts & Finance — currently driving operational excellence
+      at Asprius Lifescience, Ahmedabad.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">📬 Get In Touch</a>
+      <a href="#" class="btn-outline" id="downloadBtn">⬇ Download Resume</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Companies</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Core Domains</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">About Me</div>
+  <h2 class="sec-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I am a dynamic multi-role professional with over a decade of hands-on experience
+        across Human Resources, MIS & Reporting, and Accounts & Finance. My career spans
+        diverse industries including pharma, hospitality, financial services, and manufacturing.
+      </p>
+      <p>
+        My strength lies in seamlessly bridging operational domains — from end-to-end
+        recruitment and statutory compliance, to building Excel dashboards and
+        maintaining complete books of accounts. I bring structured thinking, data accuracy,
+        and cross-functional collaboration to every role I take on.
+      </p>
+      <p>
+        I am bilingual in Gujarati, Hindi, and English, and I am comfortable working
+        with modern tools including AI platforms, Monitor+, Tally, and advanced MS Excel.
+      </p>
+      <div class="about-skills">
+        <span class="skill-badge">End-to-End Recruitment</span>
+        <span class="skill-badge">Payroll & PF</span>
+        <span class="skill-badge">MIS Reporting</span>
+        <span class="skill-badge">GST Filing</span>
+        <span class="skill-badge">Tally</span>
+        <span class="skill-badge">MS Excel Dashboards</span>
+        <span class="skill-badge">Team Leadership</span>
+        <span class="skill-badge">Bank Reconciliation</span>
+      </div>
+    </div>
+    <div class="about-contact reveal">
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">zaladeep499@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">+91 85116 11026</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Ahmedabad, Gujarat</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🎓</span>
+        <div>
+          <div class="contact-label">Education</div>
+          <div class="contact-val">BBA — HRM & Accounts, Gujarat University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Career Journey</div>
+  <h2 class="sec-title">Professional Experience</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2023 – Present</div>
+      <div class="exp-role">HR / MIS / Accounts Executive (Multi-Role)</div>
+      <div class="exp-company">Asprius Lifescience, Ahmedabad</div>
+      <ul class="exp-bullets">
+        <li>End-to-end recruitment: job posting, screening, interviews & joining formalities</li>
+        <li>Payroll inputs, PF & statutory compliance with government portals</li>
+        <li>Daily/weekly/monthly MIS reports for sales, stock, HR & operations</li>
+        <li>Pivot tables, dashboards & data summaries in Excel for management decisions</li>
+        <li>GST invoice verification, ITC reconciliation, GSTR-1 & GSTR-3B filing</li>
+        <li>Vendor payments, bank reconciliation & monthly P&L / balance sheet</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">HR</span>
+        <span class="exp-tag">MIS</span>
+        <span class="exp-tag">GST</span>
+        <span class="exp-tag">Payroll</span>
+        <span class="exp-tag">Monitor+</span>
+        <span class="exp-tag">Excel Dashboards</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2022 – 2023 · 1 Year</div>
+      <div class="exp-role">Computer Operator – Human Resources</div>
+      <div class="exp-company">ITC Narmada (Magma Hospitality Services)</div>
+      <ul class="exp-bullets">
+        <li>Daily attendance & shift records using attendance management system</li>
+        <li>PF challan preparation, UAN generation & EPFO coordination</li>
+        <li>Employee records, joining formalities, appointment letters & HR databases</li>
+        <li>Leave management, salary input & monthly MIS reports</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Attendance Mgmt</span>
+        <span class="exp-tag">PF / EPFO</span>
+        <span class="exp-tag">HR Records</span>
+        <span class="exp-tag">Hospitality</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2020 – 2022 · 2 Years</div>
+      <div class="exp-role">Collection Team Supervisor</div>
+      <div class="exp-company">JD Corporation</div>
+      <ul class="exp-bullets">
+        <li>Led tele-collection team — daily targets, performance management & escalation</li>
+        <li>Prepared daily collection reports & performance summaries for senior management</li>
+        <li>Customer dispute resolution; coordinated with legal & operations for debt recovery</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Team Leadership</span>
+        <span class="exp-tag">Debt Recovery</span>
+        <span class="exp-tag">Reporting</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2019 – 2020 · 1 Year</div>
+      <div class="exp-role">Team Leader – SBI Credit Card</div>
+      <div class="exp-company">Teamlease (SBI Credit Card)</div>
+      <ul class="exp-bullets">
+        <li>Supervised tele-calling officers, monitored KPIs & ensured daily targets</li>
+        <li>Conducted one-on-one coaching to improve calling skills & objection handling</li>
+        <li>Tracked outstanding balances and updated account statuses in CRM</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">KPI Monitoring</span>
+        <span class="exp-tag">Team Coaching</span>
+        <span class="exp-tag">CRM</span>
+        <span class="exp-tag">Banking</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2016 – 2019 · 3 Years</div>
+      <div class="exp-role">Senior Tele-Calling Officer (DRA)</div>
+      <div class="exp-company">HDB Financial Services</div>
+      <ul class="exp-bullets">
+        <li>Managed debt recovery via outbound calling across assigned portfolios</li>
+        <li>Consistently achieved monthly targets through structured scripts & payment negotiation</li>
+        <li>Maintained call logs & submitted daily recovery reports to floor supervisor</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">DRA</span>
+        <span class="exp-tag">Portfolio Mgmt</span>
+        <span class="exp-tag">NBFC</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2015 – 2016 · 1 Year</div>
+      <div class="exp-role">HR Executive</div>
+      <div class="exp-company">Ghaytri Rub Tech</div>
+      <ul class="exp-bullets">
+        <li>Recruitment, onboarding formalities & personnel record maintenance</li>
+        <li>Attendance registers, leave processing & monthly payroll coordination</li>
+        <li>Manpower planning with department heads & labour regulation compliance</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">HR</span>
+        <span class="exp-tag">Recruitment</span>
+        <span class="exp-tag">Compliance</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2014 – 2015 · 1 Year</div>
+      <div class="exp-role">Accountant</div>
+      <div class="exp-company">Paray Dairy Machinery</div>
+      <ul class="exp-bullets">
+        <li>Day-to-day books — cash book, ledger & journal entries in Tally</li>
+        <li>Purchase invoices, sales bills, vendor reconciliation & AP/AR records</li>
+        <li>Monthly financial statements, BRS & year-end audit support</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Tally</span>
+        <span class="exp-tag">Accounts</span>
+        <span class="exp-tag">Audit Support</span>
+        <span class="exp-tag">Manufacturing</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Competencies</div>
+  <h2 class="sec-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">👥</div>
+      <div class="skill-card-title">Human Resources</div>
+      <div class="skill-card-items">
+        <span class="skill-pill">Recruitment</span>
+        <span class="skill-pill">Onboarding</span>
+        <span class="skill-pill">Payroll</span>
+        <span class="skill-pill">PF / ESIC</span>
+        <span class="skill-pill">Statutory Compliance</span>
+        <span class="skill-pill">Labour Laws</span>
+        <span class="skill-pill">Leave Management</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">MIS & Reporting</div>
+      <div class="skill-card-items">
+        <span class="skill-pill">MS Excel</span>
+        <span class="skill-pill">Pivot Tables</span>
+        <span class="skill-pill">Dashboards</span>
+        <span class="skill-pill">Data Analysis</span>
+        <span class="skill-pill">KPI Tracking</span>
+        <span class="skill-pill">Sales Reports</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">💼</div>
+      <div class="skill-card-title">Accounts & Finance</div>
+      <div class="skill-card-items">
+        <span class="skill-pill">Tally</span>
+        <span class="skill-pill">Monitor+</span>
+        <span class="skill-pill">GST Filing</span>
+        <span class="skill-pill">Bank Reconciliation</span>
+        <span class="skill-pill">P&L / Balance Sheet</span>
+        <span class="skill-pill">Vendor Payments</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🛠️</div>
+      <div class="skill-card-title">Tools & Technology</div>
+      <div class="skill-card-items">
+        <span class="skill-pill">MS Office Suite</span>
+        <span class="skill-pill">AI Tools</span>
+        <span class="skill-pill">CorelDRAW</span>
+        <span class="skill-pill">Internet & Email</span>
+        <span class="skill-pill">CRM Systems</span>
+        <span class="skill-pill">Pharma Domain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label">Academics</div>
+  <h2 class="sec-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">Bachelor of Business Administration</div>
+      <div class="edu-institution">N.R.I.B.A — GLS Campus, Law Garden</div>
+      <div class="edu-info">Gujarat University · Specialization: HRM & Accounts · 2011 – 2013</div>
+      <span class="edu-result">Pass</span>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">H.S.C — Commerce</div>
+      <div class="edu-institution">Pooja Vidhyalaya, Ahmedabad</div>
+      <div class="edu-info">GHSEB · 2010 – 2011</div>
+      <span class="edu-result">75.43%</span>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">S.S.C — General</div>
+      <div class="edu-institution">Pooja Vidhyalaya, Ahmedabad</div>
+      <div class="edu-info">GSEB · 2008 – 2009</div>
+      <span class="edu-result">67.23%</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="sec-label">Key Project</div>
+  <h2 class="sec-title">Academic Research</h2>
+  <div class="project-card reveal">
+    <span class="project-badge">BBA Dissertation · Gujarat University</span>
+    <div class="project-title">HR Practices & Workforce Management Report</div>
+    <div class="project-sub">Sabar Dairy (GCMMF unit), Himatnagar — Academic Research Project</div>
+    <ul class="project-points">
+      <li>In-depth study of HR practices: workforce planning, recruitment, attendance management & payroll for dairy plant staff across production and administrative departments</li>
+      <li>Analysed employee welfare schemes — PF, ESIC, gratuity, leave entitlements — mapped against statutory compliance requirements under Indian labour laws</li>
+      <li>Surveyed 40+ permanent & contractual employees on job satisfaction, training frequency & HR policy awareness; compiled structured findings with improvement recommendations</li>
+      <li>Identified gaps in manual record-keeping and proposed transition to digital attendance systems; presented data on turnover trends, T&D initiatives & grievance mechanisms</li>
+      <li>Received commendation from faculty evaluator for comprehensive data analysis and structured reporting</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LANGUAGES & HOBBIES -->
+<section id="more">
+  <div class="sec-label">Personal</div>
+  <h2 class="sec-title">Languages & Interests</h2>
+  <div class="more-grid">
+    <div class="more-card reveal">
+      <div class="more-card-title">🌐 Languages</div>
+      <div class="lang-list">
+        <span class="lang-badge">English</span>
+        <span class="lang-badge">Gujarati</span>
+        <span class="lang-badge">Hindi</span>
+      </div>
+    </div>
+    <div class="more-card reveal">
+      <div class="more-card-title">🎯 Hobbies & Interests</div>
+      <div class="hobby-list">
+        <span class="hobby-badge">📚 Reading</span>
+        <span class="hobby-badge">✈️ Travelling</span>
+        <span class="hobby-badge">🎵 Playing Songs</span>
+        <span class="hobby-badge">🏏 Cricket</span>
+        <span class="hobby-badge">🌾 Farming</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label" style="justify-content:center;">Contact</div>
+  <h2 class="sec-title">Let's Connect</h2>
+  <p>Open to new opportunities, collaborations, or professional conversations. Drop me a message — I'll get back to you promptly.</p>
+  <div class="contact-buttons">
+    <a href="mailto:zaladeep499@gmail.com" class="btn-primary">✉️ Send Email</a>
+    <a href="tel:+918511611026" class="btn-outline">📞 Call Me</a>
+    <a href="#" class="btn-outline" id="downloadBtn2">⬇ Download Resume</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Crafted with care · <span>Chandradipsinh Sukhdevsinh Zala</span> · Ahmedabad, Gujarat
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Download resume — triggers browser print/save as PDF
+  function downloadResume() {
+    window.print();
+  }
+  document.getElementById('downloadBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    downloadResume();
+  });
+  document.getElementById('downloadBtn2').addEventListener('click', function(e) {
+    e.preventDefault();
+    downloadResume();
+  });
+</script>
+
+<!-- PRINT STYLES (for resume download) -->
+<style>
+  @media print {
+    nav, .hero-cta, .contact-buttons, footer { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+    section { padding: 20px 10px; }
+    * { color: inherit !important; border-color: #ccc !important; background: transparent !important; }
+  }
+</style>
+
+</body>
+</html>
